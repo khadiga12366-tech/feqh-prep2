@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الفقه الشافعي التفاعلية | تيسير التقريب - الصف الثاني الإعدادي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .quran-text {
+            font-family: 'Amiri', serif;
+            line-height: 2;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bounce-in {
+            animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- شريط التنقل العلوي -->
+    <header id="navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showLessonsView()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-emerald-800 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="scale" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">منصة الفقه الشافعي</h1>
+                    <p class="text-xs text-teal-700 font-semibold">تيسير التقريب • الصف الثاني الإعدادي الأزهري</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="soundToggleBtn" onclick="toggleSound()" title="تشغيل/كتم الصوت" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <i id="soundIcon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-xl">
+                    <i data-lucide="user-check" class="w-4 h-4 text-teal-700"></i>
+                    <span id="navStudentInfo" class="text-sm font-bold text-teal-950"></span>
+                </div>
+
+                <button onclick="showLessonsView()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>الدروس</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="appContainer" class="min-h-screen">
+
+        <!-- 1. صفحة الترحيب بالطالب -->
+        <section id="welcomeView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-teal-950 to-emerald-900 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-15 pointer-events-none">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400 blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-400 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl p-6 sm:p-10 relative z-10 fade-in border border-white/20">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-teal-700 to-amber-500 p-0.5 shadow-lg">
+                        <div class="w-full h-full bg-white rounded-2xl flex items-center justify-center">
+                            <i data-lucide="book-marked" class="w-10 h-10 text-teal-700"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-extrabold mb-2">
+                        الأزهر الشريف • قطاع المعاهد الأزهرية
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                        منصة الفقه الشافعي التفاعلية
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        <strong>كتاب «تيسير التقريب في الفقه الشافعي»</strong><br>
+                        شرح مبسط ومنظم لجميع أبواب المعاملات والتبرعات وأحكام الأسرة + تدريبات الكتاب والنماذج الاسترشادية تفاعلياً!
+                    </p>
+                </div>
+
+                <form id="studentForm" onsubmit="handleStartLearning(event)" class="space-y-5">
+                    <div>
+                        <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            اسم الطالب / الطالبة <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="studentName" required placeholder="اكتب اسمك الثلاثي هنا..."
+                                class="w-full px-4 py-3.5 pr-11 rounded-2xl border-2 border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 outline-none transition text-slate-800 font-semibold">
+                            <i data-lucide="user" class="w-5 h-5 text-slate-400 absolute right-3.5 top-4"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="studentClass" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            الفصل / المعهد <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="studentClass" required placeholder="مثال: 2 / 1 أو الصف الثاني الإعدادي"
+                                class="w-full px-4 py-3.5 pr-11 rounded-2xl border-2 border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 outline-none transition text-slate-800 font-semibold">
+                            <i data-lucide="school" class="w-5 h-5 text-slate-400 absolute right-3.5 top-4"></i>
+                        </div>
+                    </div>
+
+                    <div id="welcomeError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold text-center"></div>
+
+                    <button type="submit"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-extrabold text-lg shadow-lg shadow-teal-700/30 hover:shadow-xl transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>ابدأ التفقه في الدين الآن</span>
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. صفحة اختيار الدروس والأقسام -->
+        <section id="lessonsView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <div class="bg-gradient-to-r from-teal-800 via-emerald-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <h2 id="greetingTitle" class="text-2xl sm:text-3xl font-black mb-2"></h2>
+                        <p class="text-teal-100 text-sm sm:text-base max-w-2xl">
+                            «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ» — اختر الباب الفقهي أو النموذج الاسترشادي، وادرس الملخص المركز ثم اختبر فهمك في أسئلة الكتاب.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/15 backdrop-blur-md p-4 rounded-2xl border border-white/20 shrink-0">
+                        <div class="text-center px-3">
+                            <div id="completedCountBadge" class="text-2xl sm:text-3xl font-black text-amber-300">0</div>
+                            <div class="text-xs text-teal-100 font-semibold">أبواب مكتملة</div>
+                        </div>
+                        <div class="h-10 w-px bg-white/20"></div>
+                        <div class="text-center px-3">
+                            <div id="totalLessonsBadge" class="text-2xl sm:text-3xl font-black text-white">24</div>
+                            <div class="text-xs text-teal-100 font-semibold">إجمالي الأبواب</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط تصفية الأقسام والبحث -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
+                <div class="flex flex-wrap gap-2" id="unitFilters">
+                    <button onclick="filterUnit('all')" data-unit="all" class="unit-tab active px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-900 text-white shadow-sm">
+                        جميع الأبواب (24)
+                    </button>
+                    <button onclick="filterUnit('muamalat1')" data-unit="muamalat1" class="unit-tab px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-700 hover:bg-teal-50 border border-slate-200">
+                        ⚖️ البيوع والمعاملات المالية (10)
+                    </button>
+                    <button onclick="filterUnit('muamalat2')" data-unit="muamalat2" class="unit-tab px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-700 hover:bg-amber-50 border border-slate-200">
+                        🤝 التبرعات والأمانات (6)
+                    </button>
+                    <button onclick="filterUnit('family')" data-unit="family" class="unit-tab px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-700 hover:bg-purple-50 border border-slate-200">
+                        🏡 أحكام الأسرة (7)
+                    </button>
+                    <button onclick="filterUnit('exams')" data-unit="exams" class="unit-tab px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-700 hover:bg-rose-50 border border-slate-200">
+                        📝 النماذج الاسترشادية (1)
+                    </button>
+                </div>
+
+                <div class="relative w-full lg:w-72">
+                    <input type="text" id="searchInput" oninput="renderLessonsGrid()" placeholder="ابحث عن باب فقهي أو حكم..."
+                        class="w-full px-4 py-2.5 pr-10 rounded-xl bg-white border border-slate-200 focus:border-teal-600 outline-none text-sm font-semibold">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3"></i>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الدروس -->
+            <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 3. صفحة الدرس الفردية (الملخص + الاختبار التفاعلي) -->
+        <section id="lessonDetailView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <button onclick="showLessonsView()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition shadow-sm">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <span>العودة لقائمة الأبواب</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <span id="lessonUnitBadge" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold"></span>
+                    <span id="lessonPagesBadge" class="px-3 py-1.5 rounded-xl bg-slate-200/70 text-slate-700 text-xs font-bold"></span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-8">
+                <h1 id="lessonTitle" class="text-2xl sm:text-3xl font-black text-slate-900 mb-3"></h1>
+                <p id="lessonSubtitle" class="text-slate-600 text-sm sm:text-base"></p>
+            </div>
+
+            <!-- الجزء الأول: ملخص الدرس الشامل -->
+            <div id="lessonSummaryContainer" class="mb-10">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                        </span>
+                        <span>الجزء الأول: الملخص الفقهي الشامل</span>
+                    </h2>
+                    <a href="#quizSection" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                        انتقل إلى التدريبات ↓
+                    </a>
+                </div>
+
+                <div id="lessonSummaryContent" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6 leading-relaxed"></div>
+            </div>
+
+            <!-- الجزء الثاني: تدريبات الكتاب المدرسي التفاعلية -->
+            <div id="quizSection" class="scroll-mt-24">
+                <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center">
+                                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                                </span>
+                                <span>الجزء الثاني: المناقشة والتدريبات الفقهية</span>
+                            </h2>
+                            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                                أجب عن جميع الأسئلة التالية في هذه الصفحة (كل سؤال يساوي درجتين)
+                            </p>
+                        </div>
+                        <div class="bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15 text-center shrink-0">
+                            <span class="text-xs text-slate-300 block">التقدم في الأسئلة</span>
+                            <span id="quizProgressText" class="text-lg font-black text-amber-400">0 / 0</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="questionsList" class="space-y-6 mb-8"></div>
+
+                <div id="quizValidationMsg" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold text-center text-sm">
+                    ⚠️ يرجى الإجابة عن جميع الأسئلة أولاً قبل عرض النتيجة النهائية!
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pb-12">
+                    <button id="finishQuizBtn" onclick="finishLessonQuiz()"
+                        class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-black text-lg shadow-xl shadow-teal-700/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                        <span>عرض النتيجة النهائية والدرجات</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. صفحة النتائج النهائية -->
+        <section id="resultsView" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+            <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div id="resultHeaderBg" class="p-8 text-center text-white bg-gradient-to-br from-teal-700 to-emerald-900 relative">
+                    <div id="resultBadgeIcon" class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-4xl shadow-lg bounce-in">
+                        🏆
+                    </div>
+                    <span id="resultAchievementTitle" class="inline-block px-4 py-1 rounded-full bg-amber-400 text-slate-900 text-xs font-black mb-2">
+                        وسام التفقه والتفوق الأزهري
+                    </span>
+                    <h2 id="resultMotivationMsg" class="text-2xl sm:text-3xl font-black mb-2"></h2>
+                    <div id="resultStars" class="flex items-center justify-center gap-1.5 text-2xl text-amber-300 mt-2"></div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold block">اسم الطالب:</span>
+                            <span id="resStudentName" class="text-base font-black text-slate-900"></span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold block">الفصل / المعهد:</span>
+                            <span id="resStudentClass" class="text-base font-black text-slate-900"></span>
+                        </div>
+                        <div class="sm:col-span-2 pt-2 border-t border-slate-200">
+                            <span class="text-xs text-slate-500 font-bold block">الباب الفقهي المختبر:</span>
+                            <span id="resLessonTitle" class="text-base font-black text-teal-800"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
+                            <span class="text-xs font-bold text-blue-700 block mb-1">إجمالي الأسئلة</span>
+                            <span id="resTotalQ" class="text-2xl font-black text-blue-900">0</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <span class="text-xs font-bold text-emerald-700 block mb-1">إجابات صحيحة</span>
+                            <span id="resCorrectQ" class="text-2xl font-black text-emerald-900">0</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+                            <span class="text-xs font-bold text-rose-700 block mb-1">إجابات خاطئة</span>
+                            <span id="resWrongQ" class="text-2xl font-black text-rose-900">0</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <span class="text-xs font-bold text-amber-800 block mb-1">النسبة المئوية</span>
+                            <span id="resPercentage" class="text-2xl font-black text-amber-900">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 mb-8 flex items-center justify-between">
+                        <div>
+                            <span class="text-sm text-slate-300 font-bold block">الدرجة النهائية المستحقة</span>
+                            <span class="text-xs text-amber-400">(كل سؤال يساوي درجتين)</span>
+                        </div>
+                        <div class="text-left">
+                            <span id="resEarnedScore" class="text-3xl sm:text-4xl font-black text-teal-400">0</span>
+                            <span class="text-lg text-slate-400 font-bold"> / <span id="resMaxScore">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="reviewCurrentLesson()" class="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>مراجعة الباب</span>
+                        </button>
+                        <button onclick="retryCurrentLesson()" class="px-4 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-md">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>إعادة الاختبار</span>
+                        </button>
+                        <button onclick="showLessonsView()" class="px-4 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-md">
+                            <i data-lucide="grid" class="w-4 h-4"></i>
+                            <span>اختيار باب آخر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. نظام المؤثرات الصوتية (Tone.js)
+        // ==========================================
+        let soundEnabled = true;
+        let synth = null;
+
+        async function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+        }
+
+        async function playSuccessSound() {
+            if (!soundEnabled) return;
+            try {
+                await initAudio();
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                synth.triggerAttackRelease(["C6"], "8n", now + 0.12);
+            } catch (e) {}
+        }
+
+        async function playWrongSound() {
+            if (!soundEnabled) return;
+            try {
+                await initAudio();
+                const now = Tone.now();
+                synth.triggerAttackRelease(["E3", "Eb3"], "8n", now);
+            } catch (e) {}
+        }
+
+        async function playCelebrationFanfare() {
+            if (!soundEnabled) return;
+            try {
+                await initAudio();
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease(["C6", "E6", "G6"], "4n", now + 0.3);
+            } catch (e) {}
+        }
+
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 65, spread: 70, origin: { y: 0.7 } });
+            }
+        }
+
+        // ==========================================
+        // 2. بيانات منهج الفقه الشافعي (تيسير التقريب)
+        // ==========================================
+        const UNITS_META = {
+            muamalat1: { name: "البيوع والمعاملات المالية", badgeBg: "bg-teal-100 text-teal-900", icon: "⚖️" },
+            muamalat2: { name: "التبرعات والأمانات والوصايا", badgeBg: "bg-amber-100 text-amber-900", icon: "🤝" },
+            family: { name: "أحكام الأسرة (الأحوال الشخصية)", badgeBg: "bg-purple-100 text-purple-900", icon: "🏡" },
+            exams: { name: "النماذج الاسترشادية للامتحان", badgeBg: "bg-rose-100 text-rose-900", icon: "📝" }
+        };
+
+        const LESSONS_DATA = [
+            // ================= القسم الأول: البيوع والمعاملات المالية (10 أبواب) =================
+            {
+                id: 1,
+                unit: "muamalat1",
+                title: "باب أحكام البيع وشروطه وأقسامه",
+                pages: "ص 7 - 11",
+                desc: "تعريف البيع لغةً وشرعاً، أدلة مشروعيته، أركانه، أقسام البيوع الثلاثة، وشروط العاقد والمعقود عليه والصيغة.",
+                summary: [
+                    { heading: "1. تعريف البيع وأدلة مشروعيته وأركانه", points: [
+                        "<strong>البيع لغةً:</strong> مقابلة شيء بشيء. <strong>وشرعاً:</strong> تمليك عين مالية أو منفعة مالية على التأبيد بثمن مالي.",
+                        "<strong>الدليل:</strong> قوله تعالى: ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾، وقوله ﷺ: «إِنَّمَا الْبَيْعُ عَن تَرَاضٍ».",
+                        "<strong>أركانه:</strong> ثلاثة إجمالاً وستة تفصيلاً: (1) <strong>عاقد:</strong> البائع والمشتري، (2) <strong>معقود عليه:</strong> الثمن والمثمن، (3) <strong>صيغة:</strong> الإيجاب والقبول."
+                    ]},
+                    { heading: "2. أقسام البيوع الثلاثة", points: [
+                        "<strong>1. بيع عين مشاهدة:</strong> مرئية للمتعاقدين عند العقد أو قبله وكانت لا تتغير إلى وقت البيع (<strong>صحيح</strong>).",
+                        "<strong>2. بيع عين موصوفة في الذمة:</strong> كأن يقول: بعتك ثوباً قدره كذا وجنسه كذا وصفته كذا (<strong>صحيح</strong> إذا استوفيت الصفات).",
+                        "<strong>3. بيع عين غائبة:</strong> لم تشاهد للعاقدين أو شوهدت وكانت مما يغلب تغيرها (<strong>غير صحيح</strong>)."
+                    ]},
+                    { heading: "3. شروط صحة البيع", points: [
+                        "<strong>شروط العاقد:</strong> الأهلية (بالغ عاقل رشيد فلا يصح بيع صبي ومجنون وسفيه)، والاختيار (فلا يصح بيع المُكرَه بغير حق).",
+                        "<strong>شروط المعقود عليه:</strong> (1) طاهراً، (2) منتفعاً به (فلا يصح بيع الميتة)، (3) مملوكاً للعاقد أو له ولاية عليه، (4) مقدوراً على تسلمه (فلا يصح بيع الطير في الهواء والسمك في الماء)، (5) معلوماً عيناً وقدراً وصفةً.",
+                        "<strong>شروط الصيغة:</strong> ألا يفصل بين الإيجاب والقبول كلام أجنبي أو سكوت طويل، توافقهما في المعنى، <strong>عدم التعليق</strong> (كبعتك إذا جاء رمضان)، و<strong>عدم التأقيت</strong> (كبعتك شهراً)."
+                    ]}
+                ],
+                questions: [
+                    { q: "حكم بيع عين غائبة لم تُشاهد للعاقدين وقت العقد:", options: ["غير صحيح (باطل)", "صحيح مطلقاً", "مكروه مع الصحة"], correct: 0 },
+                    { q: "حكم بيع السمك في الماء قبل اصطياده والطير في الهواء:", options: ["لا يصح لعدم القدرة على تسلمه ولوجود الغرر", "يصح إذا قدّر وزنه", "يصح مع خيار المجلس"], correct: 0 },
+                    { q: "قال البائع للمشتري: «بعتك هذا الكتاب شهراً» فحكم هذا البيع:", options: ["لا يصح لاشتراط التأقيت في عقد البيع", "يصح لمدة شهر فقط", "يصح ويُلغى الشرط"], correct: 0 },
+                    { q: "حكم بيع أو شراء الصبي والمجنون والمحجور عليه بسفه:", options: ["لا يصح لعدم أهليتهم للتصرف", "يصح في الأشياء اليسيرة", "يصح إذا رضي المشتري"], correct: 0 },
+                    { q: "أركان البيع عند الشافعية:", options: ["ثلاثة إجمالاً وستة تفصيلاً", "أربعة إجمالاً", "خمسة أركان"], correct: 0 }
+                ]
+            },
+            {
+                id: 2,
+                unit: "muamalat1",
+                title: "باب الربا وشروط بيع الربويات",
+                pages: "ص 12 - 14",
+                desc: "تعريف الربا لغةً وشرعاً، حكمه وأدلته، الأصناف الربوية (النقدان والمطعومات)، وشروط بيع الربويات.",
+                summary: [
+                    { heading: "1. تعريف الربا وحكمه والأموال الربوية", points: [
+                        "<strong>الربا لغةً:</strong> الزيادة. <strong>وشرعاً:</strong> مقابلة عوض بآخر مجهول التماثل في معيار الشرع حالة العقد، أو مع تأخير في العوضين أو أحدهما.",
+                        "<strong>حكمه:</strong> حرام ومن أكبر الكبائر؛ لقوله تعالى: ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾، ولعن النبي ﷺ آكله وموكله وكاتبه وشاهديه.",
+                        "<strong>ما يكون فيه الربا:</strong> النقدان (الذهب والفضة وما جرى مجراهما من العملات)، والمطعومات (اقتياتاً كالقمح والذرة، أو تفكهاً كالتمر والزبيب، أو تداوياً كالملح والزنجبيل). ولا ربا في غيرها كبيع ثوب بثوبين."
+                    ]},
+                    { heading: "2. شروط صحة بيع الربويات", points: [
+                        "<strong>أولاً: عند اتحاد الجنس (كذهب بذهب أو قمح بقمح):</strong> يشترط 3 شروط: (1) التماثل في القدر كيلاً أو وزناً، (2) الحلول (عدم التأجيل)، (3) التقابض في مجلس العقد قبل التفرق.",
+                        "<strong>ثانياً: عند اختلاف الجنس مع اتحاد العلة (كذهب بفضة أو قمح بشعير):</strong> يجوز التفاضل (الزيادة) بشرطين: (1) الحلول، (2) التقابض قبل التفرق.",
+                        "<strong>مسائل مهمة:</strong> لا يصح بيع ما اشتراه الشخص قبل قبضه، ولا يصح بيع اللحم والدهن بالحيوان مطلقاً."
+                    ]}
+                ],
+                questions: [
+                    { q: "حكم بيع الذهب بالفضة أو القمح بالشعير متفاضلاً:", options: ["يصح بشرطين: الحلول والتقابض في مجلس العقد قبل التفرق", "لا يصح إلا متماثلاً", "يصح ولو مع تأجيل القبض"], correct: 0 },
+                    { q: "حكم بيع ما اشتراه الشخص قبل أن يقبضه من البائع:", options: ["لا يصح مطلقاً سواء باعه للبائع أو لغيره", "يصح للبائع فقط", "يصح لغير البائع"], correct: 0 },
+                    { q: "حكم بيع اللحم أو الدهن بالحيوان (كبيع لحم شاة بشاة حية):", options: ["لا يصح مطلقاً سواء أكان من جنسه أم من غير جنسه", "يصح إذا كان من غير جنسه", "يصح إذا تساوى الوزن"], correct: 0 },
+                    { q: "حكم بيع ثوب بثوبين أو كتاب بكتابين يداً بيد:", options: ["جائز ولا ربا فيه لأنه ليس من النقدين ولا المطعومات", "حرام لأنه ربا الفضل", "مكروه كراهة تحريم"], correct: 0 },
+                    { q: "إذا بيع الذهب بالذهب (مضروباً أو حلياً) فإنه يُشترط لصحته:", options: ["التماثل في الوزن، والحلول، والتقابض قبل التفرق", "التقابض فقط دون التماثل", "التماثل ولو مع التأجيل"], correct: 0 }
+                ]
+            },
+            {
+                id: 3,
+                unit: "muamalat1",
+                title: "باب بيع الغرر وأحكام الخيار",
+                pages: "ص 15 - 17",
+                desc: "معنى الغرر وحكمه وأمثلته، تعريف الخيار وأنواعه الثلاثة (خيار المجلس، خيار الشرط، خيار العيب).",
+                summary: [
+                    { heading: "1. بيع الغرر", points: [
+                        "<strong>الغرر:</strong> هو ما خفيت علينا عاقبته (كبيع المجهول والسمك في الماء والطير في الهواء).",
+                        "<strong>حكمه:</strong> لا يجوز؛ لنهي النبي ﷺ عن بيع الغرر."
+                    ]},
+                    { heading: "2. الخيار وأنواعه الثلاثة", points: [
+                        "<strong>تعريف الخيار:</strong> طلب خير الأمرين من إمضاء البيع أو فسخه.",
+                        "<strong>1. خيار المجلس:</strong> حق كل من المتعاقدين في فسخ البيع ما داما في مجلس العقد ولم يتفرقا عرفاً ببدنهما أو يختارا لزوم العقد.",
+                        "<strong>2. خيار الشرط:</strong> أن يشترط أحد المتعاقدين أو كلاهما الخيار مدة معلومة لا تزيد على <strong>ثلاثة أيام</strong> تُحسب من وقت العقد؛ فإن زادت على الثلاثة بطل العقد.",
+                        "<strong>3. خيار العيب:</strong> إذا وجد المشتري بالمبيع عيباً قديماً (موجوداً قبل القبض) تنقص به القيمة أو العين ولم يعلمه إلا بعد الشراء فله <strong>رده على الفور</strong>، فإن تأخر بلا عذر بطل حقه في الرد."
+                    ]}
+                ],
+                questions: [
+                    { q: "ما تعريف «الغرر» في المعاملات؟", options: ["ما خفيت علينا عاقبته", "الزيادة في أحد العوضين", "تأخير تسليم الثمن"], correct: 0 },
+                    { q: "أقصى مدة يجوز اشتراطها في «خيار الشرط» في عقد البيع هي:", options: ["ثلاثة أيام تُحسب من وقت العقد", "سبعة أيام من التفرق", "شهر كامل"], correct: 0 },
+                    { q: "إذا علم المشتري بعيب قديم في السلعة بعد قبضها وأخّر الرد من غير عذر:", options: ["بطل حقه في الرد لأن الرد بالعيب على الفور", "يبقى له حق الرد سنة كاملة", "ينفسخ العقد تلقائياً"], correct: 0 },
+                    { q: "بم ينتهي ويسقط «خيار المجلس»؟", options: ["بتفرقهما ببدنهما عن مجلس العقد أو اختيارهما لزوم العقد", "بمرور ثلاثة أيام", "بظهور عيب في المبيع"], correct: 0 }
+                ]
+            },
+            {
+                id: 4,
+                unit: "muamalat1",
+                title: "باب السَّلَم وأركانه وشروطه",
+                pages: "ص 18 - 24",
+                desc: "تعريف السلم لغةً وشرعاً، سبب تسميته، أركانه الخمسة، أحواله، شروط المسلم فيه وشروط صحة عقد السلم.",
+                summary: [
+                    { heading: "1. تعريف السلم وأركانه وأحواله", points: [
+                        "<strong>السلم (والسلف) لغةً:</strong> الاستعجال والتقديم. <strong>وشرعاً:</strong> بيع عين آجلة موصوفة في الذمة بثمن عاجل بلفظ السلم أو السلف.",
+                        "<strong>سبب التسمية:</strong> سُمي سلماً لتسليم رأس المال في المجلس، وسلفاً لتسليف رأس المال قبل قبض المبيع.",
+                        "<strong>أركانه خمسة:</strong> (1) مُسلِم (المشتري)، (2) مُسلَم إليه (البائع)، (3) مُسلَم فيه (المبيع)، (4) رأس مال (الثمن)، (5) صيغة.",
+                        "<strong>أحواله:</strong> يصح حالاً ومؤجلاً، فإن أُطلق انعقد حالاً في الأصح."
+                    ]},
+                    { heading: "2. شروط المسلم فيه وشروط عقد السلم", points: [
+                        "<strong>شروط المسلم فيه (5):</strong> أن يضبط بالصفة، جنساً واحداً أو مركباً معلوم الأجزاء، يصح بيعه، <strong>أن يكون ديناً في الذمة لا معيناً</strong>، وألا يكون من موضع معين ينقطع فيه.",
+                        "<strong>شروط صحة العقد (8):</strong> بيان الجنس والنوع والصفات، بيان القدر (كيلاً أو وزناً أو عداً أو ذرعاً)، ذكر وقت التسليم، غلبة وجوده وقت الاستحقاق، ذكر موضع التسليم، <strong>أن يكون رأس المال حالاً ويُقبض في المجلس قبل التفرق</strong>، وألا يدخله خيار الشرط (بخلاف خيار المجلس فيدخله)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): ضع علامة (√) أو (×): يصح السلم حالاً ومؤجلاً.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٢ (2): ضع علامة (√) أو (×): يجوز تأخير تسليم رأس المال حتى يسلم المسلم فيه.", options: ["صواب (√)", "خطأ (×) — بل يجب تسليم رأس المال وقبضه في مجلس العقد قبل التفرق"], correct: 1 },
+                    { q: "س ٢ (3): ضع علامة (√) أو (×): يجوز في عقد السلم أن يدخل فيه خيار الشرط.", options: ["صواب (√)", "خطأ (×) — يجب أن يكون ناجزاً لا يدخله خيار الشرط"], correct: 1 },
+                    { q: "حكم قول المشتري للبائع: «أسلمت إليك هذا المبلغ في هذا الثوب المعين»:", options: ["ليس بسلم قطعاً ولا ينعقد بيعاً في الأظهر لأن المسلم فيه يجب أن يكون ديناً موصوفاً", "ينعقد سلماً صحيحاً", "ينعقد رهناً"], correct: 0 }
+                ]
+            },
+            {
+                id: 5,
+                unit: "muamalat1",
+                title: "باب الرهن وأحكامه وضمانه",
+                pages: "ص 25 - 28",
+                desc: "تعريف الرهن، دليله (رهن درع النبي ﷺ عند يهودي)، أركانه الخمسة، شروطه، وأحكام ضمان المرهون.",
+                summary: [
+                    { heading: "1. تعريف الرهن ودليله وأركانه", points: [
+                        "<strong>الرهن لغةً:</strong> الثبوت. <strong>وشرعاً:</strong> جعل عين مالية وثيقة بدين يُستوفى منها عند تعذر الوفاء.",
+                        "<strong>الدليل:</strong> قوله تعالى: ﴿فَرِهَانٌ مَّقْبُوضَةٌ﴾، ورهن النبي ﷺ درعه عند يهودي (أبي الشحم) وأخذ شعيراً لأهله.",
+                        "<strong>أركانه خمسة:</strong> (1) مرهون (العين)، (2) مرهون به (الدين)، (3) راهن (المدين)، (4) مرتهن (الدائن)، (5) صيغة."
+                    ]},
+                    { heading: "2. شروط الرهن وأحكامه", points: [
+                        "<strong>القاعدة:</strong> «كل ما جاز بيعه جاز رهنه»، ويشترط في المرهون به أن يكون <strong>ديناً</strong> فلا يصح الرهن على الأعيان كالمغصوبة والمستعارة.",
+                        "<strong>اللزوم والرجوع:</strong> للراهن الرجوع في الرهن ما لم يقبضه المرتهن، فإذا قبضه لزم الرهن وامتنع رجوعه. ومنافع المرهون للراهن وعليه نفقته.",
+                        "<strong>الضمان:</strong> المرهون أمانة عند المرتهن فلا يضمنه إلا بالتعدي، ولا ينفك الرهن حتى يُقضى جميع الدين، ولو ادعى المرتهن رد المرهون لم تُقبل دعواه إلا ببينة."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): أكمل: كل ما جاز بيعه جاز ..........", options: ["رهنه", "غصبه", "إتلافه"], correct: 0 },
+                    { q: "س ٢ (2): أكمل: منافع المرهون .......... وعليه .......... المرهون إذا كان مالكاً.", options: ["للراهن / نفقة", "للمرتهن / ضمان", "للشاهدين / حفظ"], correct: 0 },
+                    { q: "س ٢ (3): أكمل: لو ادعى المرتهن رد المرهون للراهن لم تقبل دعواه إلا ..........", options: ["ببينة", "بيمينه فقط", "بقوله بلا بينة ولا يمين"], correct: 0 },
+                    { q: "متى يجوز للراهن (المدين) الرجوع في الرهن وفسخه؟", options: ["ما لم يقبض المرتهن العين المرهونة", "بعد قبض المرتهن للعين في أي وقت", "لا يجوز له الرجوع مطلقاً"], correct: 0 }
+                ]
+            },
+            {
+                id: 6,
+                unit: "muamalat1",
+                title: "باب الصلح وأنواعه الثلاثة",
+                pages: "ص 29 - 31",
+                desc: "تعريف الصلح لغةً وشرعاً، شرط سبق الخصومة، وأنواع الصلح الثلاثة (الإبراء، المعاوضة، الهبة/الحطيطة).",
+                summary: [
+                    { heading: "1. تعريف الصلح وشرطه", points: [
+                        "<strong>الصلح لغةً:</strong> قطع المنازعة. <strong>وشرعاً:</strong> عقد يحصل به قطع المنازعة.",
+                        "<strong>شرطه الأساسي:</strong> لا بد في الصلح من <strong>سبق خصومة</strong> بين المدّعيين، وإلا لم يصح في الأصح."
+                    ]},
+                    { heading: "2. أنواع الصلح الثلاثة", points: [
+                        "<strong>1. صلح الإبراء:</strong> اقتصار الشخص من دينه على بعضه (كأن يصالحه من ألف جنيه في ذمته على خمسمائة ويبرئه من الباقي).",
+                        "<strong>2. صلح المعاوضة:</strong> عدول الشخص عن حقه عيناً أو ديناً إلى غيره (كأن يدعي داراً فيصالحه على ثوب أو نقد)، ويجري عليه حكم البيع (الرد بالعيب ومنع التصرف قبل القبض).",
+                        "<strong>3. صلح الهبة (صلح الحطيطة):</strong> اقتصار الشخص عن حقه في العين خاصة على بعضها (كأن يدعي داراً فيصالحه على نصفها، فيكون النصف المتروك هبة)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (1): ضع علامة (√) أو (×): الصلح عقد يحصل به قطع المنازعة.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ١ (2): ضع علامة (√) أو (×): لا بد في الصلح من سبق خصومة بين المدعيين.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ١ (3): ضع علامة (√) أو (×): صلح المعاوضة أن يقتصر الشخص من دينه على بعضه.", options: ["صواب (√)", "خطأ (×) — بل ذلك صلح الإبراء، أما المعاوضة فعدول عن حقه إلى غيره"], correct: 1 }
+                ]
+            },
+            {
+                id: 7,
+                unit: "muamalat1",
+                title: "باب الضمان والكفالة (ضمان الأبدان)",
+                pages: "ص 32 - 36",
+                desc: "تعريف الضمان وأركانه وشروطه، حق مطالبة الدائن، وضمان الأبدان (الكفالة) وحكمها وبراءة الكفيل.",
+                summary: [
+                    { heading: "1. الضمان المالي وأركانه وشروطه", points: [
+                        "<strong>الضمان لغةً:</strong> الالتزام. <strong>وشرعاً:</strong> عقد يقتضي التزام ما في ذمة الغير من المال. ودليله: «الزعيم غارم».",
+                        "<strong>أركانه خمسة:</strong> ضامن (زعيم/كفيل)، مضمون عنه (المدين)، مضمون له (الدائن)، مضمون (الدين)، صيغة.",
+                        "<strong>شروط المضمون:</strong> أن يكون ديناً ثابتاً وقت الضمان (فلا يصح ضمان ما لم يثبت كدين المستقبل)، لازماً أو آيلاً للزوم، معلوماً جنساً وقدراً وصفةً، ومعيناً.",
+                        "<strong>آثاره:</strong> للدائن مطالبة الضامن أو المضمون عنه أو كليهما، ولا يرجع الضامن على المضمون عنه إلا إذا كان الضمان والقضاء بإذنه."
+                    ]},
+                    { heading: "2. ضمان الأبدان (الكفالة)", points: [
+                        "<strong>تعريف الكفالة:</strong> التزام إحضار من يستحق حضوره. وتجوز في حقوق الآدميين (كالقصاص وحد القذف) بإذن المكفول أو وليه، ولا تصح في حقوق الله الخالصة (كحد السرقة والشرب).",
+                        "<strong>براءة الكفيل:</strong> يبرأ بتسليم المكفول ببدنه في مكان التسليم، ولا يُطالب بمال ولا عقوبة لأنه التزم إحضار بدنه فقط."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (1): ما حكم ضمان ما لم يثبت في الذمة (كضمان مائة جنيه ستجب في المستقبل)؟", options: ["لا يصح لأنه يشترط أن يكون الدين ثابتاً وقت الضمان", "يصح إذا كان المبلغ معلوماً", "يصح بإذن الدائن"], correct: 0 },
+                    { q: "س ١ (3): غرم الضامن الدين المضمون بلا إذن من المضمون عنه:", options: ["لا رجوع له على المضمون عنه", "يرجع عليه بضعف المبلغ", "يرجع عليه بنصف المبلغ"], correct: 0 },
+                    { q: "س ١ (4): ضمن شيئاً في صندوق مغلق لم يره:", options: ["لا يصح الضمان لجهالة المضمون", "يصح الضمان مطلقاً", "يصح إذا فتح الصندوق بعد ذلك"], correct: 0 },
+                    { q: "متى يبرأ الكفيل في كفالة الأبدان؟", options: ["بتسليم المكفول ببدنه في مكان التسليم", "بدفع غرامة مالية بدلاً عنه", "بمرور شهر على الكفالة"], correct: 0 }
+                ]
+            },
+            {
+                id: 8,
+                unit: "muamalat1",
+                title: "باب الشركة وشروطها ومبطلاتها",
+                pages: "ص 37 - 39",
+                desc: "تعريف الشركة لغةً وشرعاً، دليلها، أركانها، شروطها الخمسة، وحكم توزيع الربح والخسارة وفسخها.",
+                summary: [
+                    { heading: "1. تعريف الشركة ودليلها وأركانها", points: [
+                        "<strong>الشركة لغةً:</strong> الاختلاط. <strong>وشرعاً:</strong> عقد يقتضي ثبوت الحق على جهة الشيوع في شيء واحد لاثنين فأكثر.",
+                        "<strong>دليلها:</strong> الحديث القدسي: «أنا ثالث الشريكين ما لم يخن أحدهما صاحبه...»، وحديث السائب شريك النبي ﷺ قبل البعثة. وأركانها: عاقدان، ومالان، وصيغة."
+                    ]},
+                    { heading: "2. شروط الشركة الخمسة وبطلانها", points: [
+                        "1. أن تكون على <strong>مثلي</strong> كالنقود. 2. أن يتفق المالان في <strong>الجنس والنوع</strong> دون القدر. 3. خلط المالين بحيث لا يتميزان. 4. إذن كل شريك لصاحبه بالتصرف بلا ضرر (فلا يبيع مؤجلاً ولا يسافر بالمال إلا بإذن). 5. <strong>الربح والخسران على قدر المالين</strong> باعتبار قيمتهما (فإن شرطا التساوي في الربح مع تفاوت المالين بطل العقد).",
+                        "<strong>الفسخ والبطلان:</strong> عقد جائز لكل شريك فسخه متى شاء، وتبطل بموت أحدهما أو جنونه أو إغمائه."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): ما الحكم لو اختلف المالان في الشركة في القدر دون الجنس والنوع؟", options: ["تصح الشركة؛ لأنه لا يشترط التساوي في قدر المالين", "تبطل الشركة", "تُفسخ بعد شهر"], correct: 0 },
+                    { q: "س ٢ (2): سافر أحد الشريكين بالمال المشترك دون إذن شريكه فهلك المال:", options: ["يضمن ما تلف لتعديه بالسفر دون إذن", "لا ضمان عليه لأنه شريك", "تُقسم الخسارة بينهما"], correct: 0 },
+                    { q: "س ٢ (3): شرط الشريكان التفاوت في الربح مع التساوي في المالين:", options: ["بطل العقد لفساد الشرط؛ لأن الربح والخسران على قدر المالين", "صح العقد ولغا الشرط", "صح العقد والشرط معاً"], correct: 0 },
+                    { q: "س ٢ (4): مات أحد الشريكين أو جُنَّ:", options: ["بطلت الشركة", "تستمر الشركة مع الورثة تلقائياً", "لا تتأثر الشركة"], correct: 0 }
+                ]
+            },
+            {
+                id: 9,
+                unit: "muamalat1",
+                title: "باب الوكالة وضوابطها",
+                pages: "ص 40 - 42",
+                desc: "تعريف الوكالة، ضابطها، شروط الموكل فيه، متى يضمن الوكيل، وما يحظر على الوكيل فعله.",
+                summary: [
+                    { heading: "1. تعريف الوكالة وضابطها وأركانها", points: [
+                        "<strong>الوكالة لغةً:</strong> التفويض. <strong>وشرعاً:</strong> تفويض الشخص شيئاً له فعله مما يقبل النيابة إلى غيره ليفعله حال حياته.",
+                        "<strong>ضابطها:</strong> كل ما جاز للإنسان التصرف فيه بنفسه جاز له أن يوكل فيه أو يتوكل (فلا تصح من صبي أو مجنون). وأركانها: موكِّل، وكيل، موكَّل فيه، صيغة."
+                    ]},
+                    { heading: "2. شروط الموكل فيه وضمان الوكيل", points: [
+                        "<strong>شروط الموكل فيه:</strong> (1) أن يقبل النيابة (فلا يصح التوكيل في عبادة بدنية كالصلاة إلا الحج وتوزيع الزكاة)، (2) أن يملكه الموكل وقت التوكيل.",
+                        "<strong>الفسخ والضمان:</strong> عقد جائز ينفسخ بالموت أو الجنون أو الإغماء أو الحجر. والوكيل أمين لا يضمن إلا بالتفريط (كتسليم المبيع قبل قبض ثمنه).",
+                        "<strong>الوكالة المطلقة:</strong> لا يبيع الوكيل ولا يشتري إلا بثمن المثل، حالاً، وبنقد البلد. ولا يجوز له أن يبيع لنفسه أو لابنه الصغير لاتحاد الإيجاب والقبول."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (2): لا يصح التوكيل في العبادة .......... إلا .......... وتوزيع ..........", options: ["البدنية / الحج / الزكاة", "المالية / الصيام / الصلاة", "القلبية / الصدقة / الصوم"], correct: 0 },
+                    { q: "س ١ (3): الوكيل أمين يُصدق فيما يدعيه ولا يضمن إلا ..........", options: ["بالتفريط فيما وُكِّل فيه", "بربح السلعة", "بموت الموكل"], correct: 0 },
+                    { q: "س ٢ (3): باع الوكيل لنفسه أو لابنه الصغير الذي له الولاية عليه:", options: ["لا يجوز حتى لو صرّح له الموكل بذلك لاتحاد الإيجاب والقبول", "يجوز إذا اشترى بثمن المثل", "يجوز بإذن الموكل"], correct: 0 }
+                ]
+            },
+            {
+                id: 10,
+                unit: "muamalat1",
+                title: "أبواب: الغصب والشفعة والقراض",
+                pages: "ص 46 - 56",
+                desc: "أحكام الغصب وضمانه، الشفعة وثبوتها وفوريتها، والقراض (المضاربة) وشروطه وجبر الخسران بالربح.",
+                summary: [
+                    { heading: "1. باب الغصب", points: [
+                        "<strong>الغصب شرعاً:</strong> الاستيلاء على حق الغير عدواناً، وهو حرام. يلزم الغاصب رد المغصوب ولو غرم أضعاف قيمته، وضمان نقصه وأجرة مثله.",
+                        "<strong>مسألة مهمة:</strong> إن نقص المغصوب <strong>برخص سعره</strong> فلا يضمنه الغاصب على الصحيح؛ وإن تلف ضمنه بمثله أو بأعلى القيم من يوم الغصب إلى يوم التلف."
+                    ]},
+                    { heading: "2. باب الشفعة", points: [
+                        "<strong>الشفعة شرعاً:</strong> حق تملك قهري يثبت للشريك القديم على الشريك الحادث بسبب الشركة بالعوض الذي مُلك به، لدفع الضرر عن الشريك.",
+                        "<strong>أحكامها:</strong> تثبت بخلطة الشيوع لا الجوار، وفيما يقبل القسمة من العقار، وطلبها <strong>فوري</strong> عقب العلم بالبيع فإن أخره بلا عذر بطلت شفعته، وتُقسم بين الشفعاء على قدر حصصهم."
+                    ]},
+                    { heading: "3. باب القراض (المضاربة)", points: [
+                        "<strong>القراض شرعاً:</strong> عقد يقتضي دفع المالك مالاً للعامل ليعمل فيه والربح بينهما.",
+                        "<strong>شروطه (4):</strong> أن يكون المال نقوداً، إطلاق تصرف العامل، تحديد جزء معلوم من الربح كالنصف أو الثلث، وألا يُقدّر بمدة معلومة ولا يُعلّق بشرط.",
+                        "<strong>الضمان والربح:</strong> المال أمانة في يد العامل فلا يضمن إلا بتفريط، وإذا حصل ربح وخسران <strong>جُبر الخسران بالربح</strong>."
+                    ]}
+                ],
+                questions: [
+                    { q: "ما الحكم إذا نقص المغصوب بسبب رخص سعره في السوق؟", options: ["لا يضمن الغاصب نقص السعر على الصحيح، وتلزمه أجرة مثله", "يضمن الغاصب فرق السعر", "يملك الغاصب العين"], correct: 0 },
+                    { q: "س ١ (3): ضع علامة (√) أو (×): الشفعة ثابتة للشريك بخلطة الشيوع لا خلطة الجوار.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ١ (6): ضع علامة (√) أو (×): إن كان الشفعاء جماعة استحقوا الشفعة على عدد الرؤوس.", options: ["صواب (√)", "خطأ (×) — بل على قدر حصصهم من الأملاك"], correct: 1 },
+                    { q: "س ٢ (1): قال المالك للعامل: «قارضتك على هذا المال شهراً» فحكم العقد:", options: ["فسد القراض؛ لأنه لا يجوز تقديره بمدة معلومة", "صح القراض لمدة شهر", "ينقلب إجارة"], correct: 0 },
+                    { q: "س ٢ (3): حصل ربح وخسران في مال القراض:", options: ["جُبر الخسران بالربح", "يتحمل العامل الخسارة وحده", "ينفسخ العقد فوراً"], correct: 0 }
+                ]
+            },
+
+            // ================= القسم الثاني: التبرعات والأمانات والوصايا (6 أبواب) =================
+            {
+                id: 11,
+                unit: "muamalat2",
+                title: "باب العارية وضمانها",
+                pages: "ص 43 - 45",
+                desc: "تعريف العارية لغةً وشرعاً، حكمها، أركانها، ضابط المعار، ومتى يضمن المستعير العين المستعارة.",
+                summary: [
+                    { heading: "1. تعريف العارية وأركانها وضابط المعار", points: [
+                        "<strong>العارية شرعاً:</strong> إباحة الانتفاع من أهل التبرع بما يحل الانتفاع به مع بقاء عينه ليرده على المتبرع. وهي عقد جائز لكل منهما الرجوع فيه متى شاء.",
+                        "<strong>أركانها أربعة:</strong> معير، مستعير، معار، صيغة. ولا تصح إعارة المستعير إلا بإذن المعير (بخلاف المستأجر فيجوز له الإعارة لأنه يملك المنفعة).",
+                        "<strong>ضابط المعار:</strong> كل ما أمكن الانتفاع به منفعة مباحة مع بقاء عينه (فلا تصح إعارة آلة اللهو ولا ما يُستهلك كالشمعة)."
+                    ]},
+                    { heading: "2. ضمان العارية", points: [
+                        "إن تلفت العين المستعارة <strong>بغير الاستعمال المأذون فيه</strong> فهي مضمونة على المستعير <strong>بقيمتها يوم تلفها</strong>؛ أما إن تلفت باستعمال مأذون فيه فلا ضمان."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (3): ما الحكم لو استأجر رجل سيارة ثم أعارها لغيره؟", options: ["تصح إعارته لأنه مالك لمنفعة السيارة بالإجارة", "لا تصح إعارته مطلقاً", "يضمن قيمتها فوراً"], correct: 0 },
+                    { q: "س ١ (4): ما الحكم لو تلفت العين المستعارة بغير الاستعمال المأذون فيه؟", options: ["تكون مضمونة على المستعير بقيمتها يوم تلفها", "لا ضمان على المستعير", "يضمنها بقيمتها يوم قبضها"], correct: 0 },
+                    { q: "س ٢ (1): ضع علامة (√) أو (×): إعارة ما يستهلك كالشمعة لا يصح.", options: ["صواب (√)", "خطأ (×)"], correct: 0 }
+                ]
+            },
+            {
+                id: 12,
+                unit: "muamalat2",
+                title: "باب الإجارة ومبطلاتها",
+                pages: "ص 57 - 59",
+                desc: "تعريف الإجارة، أركانها، ضابط ما تصح إجارته، الفرق بين إجارة المعين وغير المعين، ومبطلاتها.",
+                summary: [
+                    { heading: "1. تعريف الإجارة وضابطها", points: [
+                        "<strong>الإجارة شرعاً:</strong> عقد على منفعة معلومة مقصودة قابلة للبذل والإباحة بعوض معلوم.",
+                        "<strong>ضابطها:</strong> كل ما أمكن الانتفاع به شرعاً مع بقاء عينه صحت إجارته (فلا تصح إجارة الشمع والطعام)، وتُقدّر المنفعة بـ <strong>مدة</strong> أو <strong>عمل</strong>."
+                    ]},
+                    { heading: "2. مبطلات الإجارة وضمان الأجير", points: [
+                        "تبطل الإجارة بتلف العين المستأجرة المعينة (كانهدام الدار المعينة)، أما غير المعينة فلا تبطل بل يجب إبدالها. <strong>ولا تبطل بموت المؤجر أو المستأجر</strong>.",
+                        "يد الأجير يد أمانة فلا ضمان عليه إلا بتفريط أو تعدٍ."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): أكمل: تبطل الإجارة بتلف .......... كلها.", options: ["العين المستأجرة المعينة", "موت المستأجر", "موت المؤجر"], correct: 0 },
+                    { q: "س ٢ (2): أكمل: يد الأجير على العين المؤجرة يد .......... فلا .......... عليه إلا ..........", options: ["أمانة / ضمان / بتفريط أو تعدٍ", "ضمان / أمانة / بالإذن", "ملكية / أجرة / بالشرط"], correct: 0 },
+                    { q: "ما الحكم لو مات المستأجر أو المؤجر أثناء مدة الإجارة؟", options: ["لا تبطل الإجارة بل تبقى إلى انقضاء مدتها ويقوم الوارث مقامه", "تبطل الإجارة فوراً", "يُسقط باقي الأجرة"], correct: 0 }
+                ]
+            },
+            {
+                id: 13,
+                unit: "muamalat2",
+                title: "باب إحياء الموات وأحكام الماء",
+                pages: "ص 60 - 62",
+                desc: "تعريف الموات والإحياء، كيفية الإحياء (مسكناً، حظيرة، مزرعة، بستاناً)، وشروط وجوب بذل الماء.",
+                summary: [
+                    { heading: "1. تعريف الموات وكيفية إحيائه", points: [
+                        "<strong>الموات:</strong> أرض لا مالك لها ولا ينتفع بها أحد. <strong>الإحياء:</strong> عمارتها وهو جائز («من عمر أرضاً ليست لأحد فهو أحق بها»).",
+                        "<strong>كيفية الإحياء:</strong> <strong>مسكناً:</strong> تحويط البقعة وسقف بعضها ونصب باب لها. <strong>حظيرة دواب:</strong> تحويط أقل بلا سقف. <strong>مزرعة:</strong> جمع التراب حولها وتسوية الأرض. <strong>بستاناً:</strong> جمع التراب والتحويط وغرس قدر من الشجر."
+                    ]},
+                    { heading: "2. شروط وجوب بذل الماء (4 شروط)", points: [
+                        "1. أن يكون فاضلاً عن حاجة صاحبه. 2. أن يحتاج إليه غيره لنفسه أو بهيمته. 3. وجود كلأ ترعاه الماشية ولا يُرعى إلا بسقي. 4. أن يكون الماء في مقره (بئر أو عين)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): ضع علامة (√) أو (×): يختلف الإحياء باختلاف الغرض المقصود منه بحسب العادة.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٢ (2): ضع علامة (√) أو (×): الموات أرض لها مالك لا ينتفع بها.", options: ["صواب (√)", "خطأ (×) — بل أرض لا مالك لها ولا ينتفع بها أحد"], correct: 1 },
+                    { q: "س ٢ (3): ضع علامة (√) أو (×): من شروط بذل الماء أن يكون فاضلاً عن حاجة صاحبه.", options: ["صواب (√)", "خطأ (×)"], correct: 0 }
+                ]
+            },
+            {
+                id: 14,
+                unit: "muamalat2",
+                title: "باب الوقف وأركانه وشروطه",
+                pages: "ص 63 - 65",
+                desc: "تعريف الوقف، دليله (الصدقة الجارية)، أركانه الأربعة، وشروط جواز الوقف السبعة.",
+                summary: [
+                    { heading: "1. تعريف الوقف وأركانه", points: [
+                        "<strong>الوقف لغةً:</strong> الحبس. <strong>وشرعاً:</strong> حبس مال يمكن الانتفاع به مع بقاء عينه بقطع التصرف فيه على أن يصرف في جهة خير تقرباً إلى الله.",
+                        "<strong>أركانه أربعة:</strong> واقف، موقوف عليه، موقوف، صيغة."
+                    ]},
+                    { heading: "2. شروط جواز الوقف", points: [
+                        "بقاء عينه ولو كان النفع في المستقبل (كالدابة الصغيرة)، ألا يكون على محرم، <strong>ألا يكون مؤقتاً</strong> (كوقفته سنة)، <strong>ألا يكون معلقاً</strong>، تحديد الموقوف عليه، وأن يكون ملزماً لا يدخله الخيار."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (1): أوقف أرضاً على مصنع للخمور:", options: ["لا يصح الوقف لأنه في محرم", "يصح إذا كان الريع للفقراء", "يصح مع الكراهة"], correct: 0 },
+                    { q: "س ١ (2): قال الواقف: «أوقفت هذه الدار سنة على الأيتام»:", options: ["لا يصح لأن من شروط الوقف ألا يكون مؤقتاً", "يصح لمدة سنة فقط", "يصح ويتأبد"], correct: 0 },
+                    { q: "س ١ (3): قال: «أوقفت» ولم يحدد مصرفاً أو موقوفاً عليه:", options: ["لا يصح الوقف لعدم تحديد الموقوف عليه", "يصح ويصرف على أقاربه", "يصح للفقراء"], correct: 0 }
+                ]
+            },
+            {
+                id: 15,
+                unit: "muamalat2",
+                title: "باب الهبة وأحكامها",
+                pages: "ص 66 - 68",
+                desc: "تعريف الهبة، الفرق بينها وبين الوصية، ضابط الموهوب، لزومها بالقبض، وحكم الرجوع في الهبة.",
+                summary: [
+                    { heading: "1. تعريف الهبة ولزومها", points: [
+                        "<strong>الهبة شرعاً:</strong> تمليك منجز في عين حال الحياة بلا عوض (وهي مسنونة). وأركانها: واهب، موهوب له، موهوب، صيغة (إيجاب وقبول).",
+                        "<strong>ضابطها:</strong> كل ما جاز بيعه جازت هبته. <strong>ولا تملك ولا تلزم إلا بالقبض</strong> بإذن الواهب."
+                    ]},
+                    { heading: "2. حكم الرجوع في الهبة", points: [
+                        "إذا قبض الموهوب له الهبة لم يكن للواهب أن يرجع فيها، <strong>إلا أن يكون الواهب والداً وإن علا</strong> للموهوب له فله الرجوع فيها."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): أكمل: كل ما جاز .......... جازت هبته، وما لا يجوز .......... كمجهول لا تجوز هبته.", options: ["بيعه / بيعه", "غصبه / غصبه", "استهلاكه / إتلافه"], correct: 0 },
+                    { q: "س ٢ (2): أكمل: لا تملك الهبة ولا تلزم إلا .......... بإذن ..........", options: ["بالقبض / الواهب", "بالعقد / الشهود", "بالموت / الورثة"], correct: 0 },
+                    { q: "متى يصح الرجوع في الهبة بعد قبض الموهوب له لها؟", options: ["إذا كان الواهب والداً وإن علا للموهوب له", "في أي وقت يشاء الواهب", "إذا كان الواهب أخاً أو عماً"], correct: 0 }
+                ]
+            },
+            {
+                id: 16,
+                unit: "muamalat2",
+                title: "أبواب: اللقطة والوديعة والوصية والإيصاء",
+                pages: "ص 69 - 85",
+                desc: "أحكام اللقطة وتعريفها وأنواعها، الوديعة وحكم قبولها، الوصية ومقدارها، والإيصاء وشروط الوصي.",
+                summary: [
+                    { heading: "1. اللقطة والوديعة", points: [
+                        "<strong>اللقطة:</strong> مال ضاع من مالكه؛ أخذها أولى إن وثق بأمانته، ويُسن الإشهاد، ويجب عند تملكها معرفة (وعائها، وكائها، جنسها، قدرها) وتعريفها <strong>سنة</strong> في الأماكن العامة (إلا الشيء الحقير فيعرفه زمناً يظن إعراض فاقده عنه).",
+                        "<strong>الوديعة:</strong> أمانة في يد الوديع يُقبل قوله بيمينه في ردها؛ يستحب قبولها للقادر، ويجب عيناً إذا لم يوجد غيره، ويحرم إذا عجز عن حفظها."
+                    ]},
+                    { heading: "2. الوصية والإيصاء", points: [
+                        "<strong>الوصية:</strong> تبرع بحق مضاف لما بعد الموت (سنة مؤكدة). تجوز بالمعلوم والمجهول، <strong>ولا تزيد على الثلث</strong> إلا بإجازة الورثة، ولا تنفذ لوارث إلا بإجازة باقي الورثة بعد الموت.",
+                        "<strong>الإيصاء:</strong> إثبات تصرف مضاف لما بعد الموت لتولي شؤون الصغير والسفيه. شروط الوصي (6): الإسلام، البلوغ، العقل، الأمانة، القدرة على التصرف، عدم العداوة. <strong>وأم الطفل أولى من غيرها</strong> إذا اجتمعت فيها الشروط."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ١ (5): ضع علامة (√) أو (×): من التقط شيئاً حقيراً يعرفه سنة.", options: ["صواب (√)", "خطأ (×) — بل يعرفه زمناً يظن أن فاقده يعرض عنه"], correct: 1 },
+                    { q: "س ١ (1): إذا لم يوجد غير الوديع لقبول الوديعة يكون قبولها في حقه:", options: ["واجباً وجوباً عينياً", "مستحباً", "حراماً"], correct: 0 },
+                    { q: "س ١ (3): قول الوديع في رد الوديعة على المودع يُقبل:", options: ["بيمينه", "ببينة فقط", "بلا بينة ولا يمين"], correct: 0 },
+                    { q: "س ٣ (1): الوصية بالمجهول المعدوم (كالنبات الذي سيخرج من الأرض):", options: ["تصح توسعة ورفقاً بالناس", "لا تصح مطلقاً", "مكروهة"], correct: 0 },
+                    { q: "من الأولى بالإيصاء على الأطفال إذا اجتمعت في الأوصياء شروط الإيصاء؟", options: ["أم الطفل أولى من غيرها", "العم", "الأخ الأكبر"], correct: 0 }
+                ]
+            },
+
+            // ================= القسم الثالث: أحكام الأسرة (7 أبواب) =================
+            {
+                id: 17,
+                unit: "family",
+                title: "باب الخطبة وأحكام الإجبار في النكاح",
+                pages: "ص 87 - 89",
+                desc: "تعريف الخطبة، الفرق بين التصريح والتعريض للمعتدة، وشروط صحة الإجبار وشروط جواز الإقدام.",
+                summary: [
+                    { heading: "1. الخطبة والتصريح والتعريض", points: [
+                        "<strong>الخطبة (بكسر الخاء):</strong> التماس الخاطب من المخطوبة أو وليها النكاح.",
+                        "<strong>التصريح:</strong> ما يدل قطعاً على الرغبة في النكاح (يحرم للمعتدة مطلقاً). <strong>التعريض:</strong> ما يحتملها (يجوز للمعتدة عن وفاة أو طلاق بائن، ويحرم للمعتدة عن طلاق رجعي لأنها في حكم الزوجة)."
+                    ]},
+                    { heading: "2. الإجبار في النكاح وشروطه", points: [
+                        "<strong>البكر:</strong> للأب والجد فقط إجبارها بشروط <strong>صحة</strong> (5: كفاءة الزوج، يساره بالمهر، عدم العداوة بينها وبين الولي، عدم العداوة بينها وبين الزوج، ألا تتضرر بمعاشرته كأعمى) فإن اختل شرط فسد العقد؛ وشروط <strong>جواز إقدام</strong> (3: مهر المثل، حالاً، من نقد البلد) فإن انتفت أثم وصح العقد.",
+                        "<strong>الثيب:</strong> لا تزوج إلا بعد بلوغها وإذنها <strong>نطقاً لا سكوتاً</strong>."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٤ (1): حكم التصريح بخطبة امرأة معتدة (عن وفاة أو طلاق بائن أو رجعي):", options: ["لا يجوز مطلقاً", "يجوز للمعتدة عن وفاة", "مكروه"], correct: 0 },
+                    { q: "س ٤ (2): حكم تزويج الولي للثيب:", options: ["لا يجوز إلا بعد بلوغها وإذنها نطقاً لا سكوتاً", "يجوز إجبارها كالبكر", "يكفي سكوتها"], correct: 0 },
+                    { q: "س ٤ (5): اختل شرط من شروط صحة الإجبار في النكاح:", options: ["فسد العقد", "صح العقد مع الإثم", "يُخيّر الزوج"], correct: 0 }
+                ]
+            },
+            {
+                id: 18,
+                unit: "family",
+                title: "باب أركان النكاح وشروطه وأوليائه",
+                pages: "ص 90 - 93",
+                desc: "تعريف النكاح، أركانه الخمسة، حكمه، شروط الولي والشاهدين والزوج والزوجة، وترتيب الأولياء.",
+                summary: [
+                    { heading: "1. تعريف النكاح وأركانه وحكمه", points: [
+                        "<strong>النكاح شرعاً:</strong> عقد يتضمن إباحة وطء بلفظ إنكاح أو تزويج أو ترجمته. وأركانه خمسة: زوج، زوجة، ولي، شاهدان، صيغة.",
+                        "<strong>حكمه:</strong> مستحب لمن يحتاج إليه ويجد تكاليفه، فإن عجز استحب له تركه وكسر شهوته بالصوم."
+                    ]},
+                    { heading: "2. شروط الولي والشاهدين وترتيب الأولياء", points: [
+                        "<strong>شروط الولي والشاهدين معاً (5):</strong> الإسلام، البلوغ، العقل، الذكورة، العدالة. ويزاد في الولي ألا يكون مختل النظر ولا سفيهاً.",
+                        "<strong>ترتيب الأولياء:</strong> الأب، ثم الجد أبو الأب، ثم الأخ الشقيق، ثم الأخ لأب، ثم ابن الأخ الشقيق، ثم ابن الأخ لأب، ثم العم الشقيق، ثم العم لأب... فإن عُدموا زوج الحاكم («السلطان ولي من لا ولي له»)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٣ (1): ضع علامة (√) أو (×): يستحب ترك الزواج لمن لم يقدر على تكاليفه ويصوم.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٣ (2): ضع علامة (√) أو (×): لا يصح عقد الزواج إلا بولي وشاهدي عدل.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٣ (3): ضع علامة (√) أو (×): أحق الأولياء بالنكاح الجد ثم الأب.", options: ["صواب (√)", "خطأ (×) — بل الأب أولاً ثم الجد أبو الأب"], correct: 1 },
+                    { q: "س ٣ (4): ضع علامة (√) أو (×): إن عدم الأولياء من النسب فالأم هي الولية.", options: ["صواب (√)", "خطأ (×) — بل الحاكم (السلطان ولي من لا ولي له)"], correct: 1 }
+                ]
+            },
+            {
+                id: 19,
+                unit: "family",
+                title: "فصل في المحرمات من النساء",
+                pages: "ص 94 - 96",
+                desc: "المحرمات بالنسب (7)، وبالرضاع (7)، وبالمصاهرة (4)، ومن يحرم الجمع بينهن.",
+                summary: [
+                    { heading: "1. المحرمات على التأبيد (بالنسب والرضاع والمصاهرة)", points: [
+                        "<strong>بالنسب (7):</strong> الأم وإن علت، البنت وإن سفلت، الأخت، الخالة، العمة، بنت الأخ، بنت الأخت.",
+                        "<strong>بالرضاع:</strong> يحرم من الرضاع ما يحرم من النسب (7).",
+                        "<strong>بالمصاهرة (4):</strong> أم الزوجة (بمجرد العقد)، الربيبة (بنت الزوجة إذا دُخل بالأم)، زوجة الأب، زوجة الابن."
+                    ]},
+                    { heading: "2. المحرمات على التأقيت (الجمع)", points: [
+                        "يحرم الجمع في العصمة بين المرأة وأختها، وبين المرأة وعمتها، وبين المرأة وخالتها. فإن جمع بعقد واحد بطل نكاحهما، وإن عُقد مرتباً فالثاني هو الباطل."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (2): جمع الرجل بين امرأة وأختها من الرضاع ورضيت أختها بذلك:", options: ["يحرم ولا يصح الجمع بينهما ولو رضيت أختها", "يجوز إذا رضيت الأخت", "يكره كراهة تنزيه"], correct: 0 },
+                    { q: "س ٢ (3): يحرم من الرضاع ما يحرم من النسب:", options: ["عبارة صحيحة", "عبارة خاطئة"], correct: 0 },
+                    { q: "متى تحرم «الربيبة» (بنت الزوجة من غيره) على زوج أمها؟", options: ["إذا دخل الزوج بالأم", "بمجرد العقد على الأم ولو لم يدخل بها", "لا تحرم مطلقاً"], correct: 0 }
+                ]
+            },
+            {
+                id: 20,
+                unit: "family",
+                title: "باب الصداق (المهر) وأحكامه",
+                pages: "ص 97 - 99",
+                desc: "تعريف الصداق، حكم تسميته، التفويض، مهر المثل، أقل الصداق وأكثره، ومتى ينتصف المهر أو يكمل.",
+                summary: [
+                    { heading: "1. تعريف الصداق وحكم تسميته ومقداره", points: [
+                        "<strong>الصداق (المهر) شرعاً:</strong> اسم لمال واجب على الرجل للمرأة بنكاح أو وطء.",
+                        "<strong>حكم التسمية:</strong> مستحبة، ويصح إخلاء العقد منها (التفويض). وليس لأقل الصداق ولا لأكثره حد معين (كل ما صح ثمناً صح صداقاً ولو منفعة كتعليمها القرآن)."
+                    ]},
+                    { heading: "2. تنصيف المهر ووجوبه كاملاً", points: [
+                        "<strong>ينتصف المهر:</strong> بالطلاق قبل الدخول. <strong>ويجب كاملاً:</strong> بالدخول ولو مرة، أو بموت أحد الزوجين (لا بمجرد الخلوة)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): دخل الزوج بزوجته ولم يكن قد سمّى لها مهراً في العقد:", options: ["يجب لها مهر المثل بنفس الدخول", "لا مهر لها", "يجب لها نصف مهر المثل"], correct: 0 },
+                    { q: "س ٢ (2): مات أحد الزوجين قبل تسمية المهر:", options: ["وجب لها مهر المثل كاملاً", "سقط المهر بالموت", "وجب نصف مهر المثل"], correct: 0 },
+                    { q: "س ٢ (3): طلقها قبل الدخول بها وقد سمّى لها مهراً:", options: ["يسقط نصف المهر ويجب لها النصف الآخر", "يجب لها المهر كاملاً", "لا شيء لها"], correct: 0 },
+                    { q: "س ٢ (4): عقد عليها وجعل مهرها أن يعلمها القرآن:", options: ["يجوز ويصح الصداق لأنه منفعة معلومة", "لا يصح لأن المهر لا يكون إلا مالاً", "يفسد العقد"], correct: 0 }
+                ]
+            },
+            {
+                id: 21,
+                unit: "family",
+                title: "باب الوليمة وحكم الإجابة إليها",
+                pages: "ص 100 - 101",
+                desc: "تعريف الوليمة، حكمها، أقلها، وحكم إجابة الدعوة لوليمة العرس وشروط وجوب الإجابة.",
+                summary: [
+                    { heading: "1. تعريف الوليمة وحكمها", points: [
+                        "<strong>الوليمة:</strong> طعام يُتخذ للعرس، وقال الإمام الشافعي: تصدق على كل دعوة لحادث سرور.",
+                        "<strong>حكمها:</strong> سنة مؤكدة («أولم ولو بشاة»)، وأقلها للمكثر شاة وللمقل ما تيسر."
+                    ]},
+                    { heading: "2. حكم إجابة الدعوة وشروطها", points: [
+                        "<strong>الإجابة لوليمة العرس:</strong> فرض عين في الأصح (ويكفي الحضور ولا يجب الأكل)، ولغير العرس سنة.",
+                        "<strong>شروط وجوب الإجابة:</strong> ألا يخص الأغنياء، أن يدعوهم في اليوم الأول، ألا يكون الداعي فاسقاً، ألا يوجد منكر، وأن يعين المدعو بنفسه."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): ضع علامة (√) أو (×): الوليمة سنة مؤكدة لثبوتها عن النبي ﷺ قولاً وفعلاً.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٢ (2): ضع علامة (√) أو (×): الإجابة لغير وليمة العرس فرض عين.", options: ["صواب (√)", "خطأ (×) — بل سنة، أما وليمة العرس ففرض عين في الأصح"], correct: 1 },
+                    { q: "س ٢ (3): ضع علامة (√) أو (×): تصدق الوليمة على كل دعوة لحادث سرور.", options: ["صواب (√)", "خطأ (×)"], correct: 0 }
+                ]
+            },
+            {
+                id: 22,
+                unit: "family",
+                title: "باب الخلع وأركانه وفائدته",
+                pages: "ص 102 - 104",
+                desc: "تعريف الخلع، أول خلع في الإسلام (امرأة ثابت بن قيس)، أركانه الخمسة، وفائدته.",
+                summary: [
+                    { heading: "1. تعريف الخلع وأركانه", points: [
+                        "<strong>الخلع لغةً:</strong> النزع. <strong>وشرعاً:</strong> لفظ دال على فرقة بعوض مقصود راجع لجهة الزوج. وهو جائز، وأول خلع في الإسلام لامرأة ثابت بن قيس.",
+                        "<strong>أركانه خمسة:</strong> ملتزم للعوض، بضع (يصح في الرجعية لا البائن)، عوض، زوج، صيغة. فإن خالع على عوض مجهول بانت بمهر المثل."
+                    ]},
+                    { heading: "2. فائدة الخلع وأحكامه", points: [
+                        "تملك به المرأة بضعها وتبين من زوجها <strong>بينونة صغرى</strong> فلا رجعة له عليها إلا بعقد ومهر جديدين، ويجوز الخلع في الطهر والحيض، ولا يلحق المختلعة طلاق ولا ظهار."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): أكمل: إذا كان الخلع على عوض مجهول بانت بـ ..........", options: ["مهر المثل", "لا شيء عليها", "نصف المهر"], correct: 0 },
+                    { q: "س ٢ (2): أكمل: يجوز الخلع في .......... وفي .......... ولا يكون حراماً.", options: ["الطهر / الحيض", "السفر / الحضر", "الليل / النهار"], correct: 0 },
+                    { q: "س ٢ (3): أكمل: لا يلحق المختلعة الطلاق ولا الظهار لأنها صارت أجنبية منه بخلاف ..........", options: ["الرجعية فيلحقها الطلاق ما دامت في العدة", "البائن بينونة كبرى", "المخطوبة"], correct: 0 }
+                ]
+            },
+            {
+                id: 23,
+                unit: "family",
+                title: "بابا: الطلاق والرجعة",
+                pages: "ص 105 - 115",
+                desc: "تعريف الطلاق، ألفاظ الصريح والكناية، من لا يقع طلاقه، شروط الإكراه، والرجعة وشروطها وحكم الطلاق الثلاث.",
+                summary: [
+                    { heading: "1. أحكام الطلاق", points: [
+                        "<strong>الطلاق شرعاً:</strong> اسم لحل عصمة النكاح بلفظ طلاق ونحوه. وشرط المطلق: التكليف والاختيار (يقع طلاق السكران المتعدي بسكره عقوبة له).",
+                        "<strong>أنواعه:</strong> <strong>صريح</strong> (الطلاق، الفراق، السراح) يقع بلا نية، و<strong>كناية</strong> (أنت برية، الحقي بأهلك) يفتقر إلى النية.",
+                        "<strong>من لا يقع طلاقه (4):</strong> الصبي، المجنون والمغمى عليه، النائم، المكره بغير حق. ويصح تعليق الطلاق بالصفة والشرط."
+                    ]},
+                    { heading: "2. أحكام الرجعة", points: [
+                        "<strong>الرجعة شرعاً:</strong> رد الزوج زوجته إلى النكاح الكامل في عدة طلاق غير بائن على وجه مخصوص. وتصح بغير إذنها ما دامت في العدة، بألفاظ صريحة (راجعتك) أو كناية (نكحتك) مع النية.",
+                        "<strong>شرط المرتجع:</strong> أهلية النكاح بنفسه إلا المحرم (فلا تصح رجعة المحرم ولا الصبي ولا المجنون).",
+                        "<strong>انقضاء العدة والطلاق الثلاث:</strong> بعد انقضاء العدة لا يملكها إلا بعقد جديد على ما بقي من الطلقات. وإذا طلقها ثلاثاً بعد الدخول فلا تحل له إلا بخمسة شروط (انقضاء عدتها، زواجها بغيره زواجاً صحيحاً، دخوله بها شرعياً، بينونتها منه، انقضاء عدتها منه)."
+                    ]}
+                ],
+                questions: [
+                    { q: "س ٢ (1): ضع علامة (√) أو (×): الطلاق الصريح لا يفتقر في وقوعه إلى نية.", options: ["صواب (√)", "خطأ (×)"], correct: 0 },
+                    { q: "س ٢ (2): ضع علامة (√) أو (×): صريح الطلاق في الإكراه يُعد كنائياً.", options: ["صواب (√) — إن نوى الطلاق وقع وإلا فلا", "خطأ (×)"], correct: 0 },
+                    { q: "س ٢ (1): قال لزوجته المطلقة رجعياً وهي في العدة: «نكحتك»:", options: ["هو من كنايات الرجعة فيحتاج إلى نية الرد إلى النكاح", "رجعة صريحة لا تحتاج لنية", "لا تصح الرجعة بهذا اللفظ"], correct: 0 },
+                    { q: "س ٢ (2): راجع زوجته وهو مُحرِم بحج أو عمرة:", options: ["لا تصح رجعته لأن المحرم ليس أهلاً للنكاح بنفسه", "تصح رجعته مطلقاً", "تصح بشاهدين"], correct: 0 },
+                    { q: "س ٣ (3): ضع علامة (√) أو (×): إذا طلق زوجته ثلاثاً قبل الدخول فله مراجعتها ما دامت في العدة.", options: ["صواب (√)", "خطأ (×) — المطلقة قبل الدخول لا عدة عليها وتبين منه بينونة كبرى"], correct: 1 }
+                ]
+            },
+
+            // ================= القسم الرابع: النماذج الاسترشادية (1) =================
+            {
+                id: 24,
+                unit: "exams",
+                title: "النماذج الاسترشادية لامتحان الفقه الشافعي",
+                pages: "ص 118 - 121",
+                desc: "حل الأسئلة الموضوعية والاختيارية الواردة في النماذج الاسترشادية لنهاية الكتاب المدرسي.",
+                summary: [
+                    { heading: "ملخص مراجعة النماذج الاسترشادية", points: [
+                        "<strong>من النموذج الأول:</strong> الغرر هو ما خفيت عاقبته وحكمه حرام؛ يصح السلم حالاً ومؤجلاً؛ عمارة الأرض الموات جائزة؛ الشفعة واجبة للشريك القديم؛ لو ادعى المرتهن رد المرهون لم تُقبل دعواه إلا ببينة.",
+                        "<strong>من النموذج الثاني:</strong> الهبة لا تملك ولا تلزم إلا بالقبض مع الإيجاب والقبول؛ قبول الوديعة حرام إذا عجز عن حفظها؛ الوصية سنة مؤكدة ولا تزيد على الثلث؛ التصريح بخطبة المعتدة عن وفاة لا يجوز؛ الإجابة لوليمة العرس فرض عين في الأصح."
+                    ]}
+                ],
+                questions: [
+                    { q: "من النموذج الأول: الشفعة .......... للشريك القديم.", options: ["واجبة (ثابتة)", "مكروهة", "محرمة"], correct: 0 },
+                    { q: "من النموذج الأول: لو ادعى المرتهن رد المرهون للراهن:", options: ["لم تُقبل دعواه إلا ببينة", "تُقبل دعواه مطلقاً", "تُقبل بيمينه فقط"], correct: 0 },
+                    { q: "من النموذج الثاني: إذا عجز الشخص عن حفظ الوديعة فإن قبولها يكون:", options: ["حراماً", "مكروهاً", "مباحاً"], correct: 0 },
+                    { q: "من النموذج الثاني: التصريح بخطبة معتدة عن وفاة:", options: ["لا يجوز", "يجوز", "يكره"], correct: 0 },
+                    { q: "من النموذج الثاني: الإجابة إلى وليمة العرس في الأصح:", options: ["فرض عين", "فرض كفاية", "سنة مؤكدة"], correct: 0 },
+                    { q: "من أسئلة المتخلفين: ضمان مائة جنيه تجب على شخص ما في المستقبل:", options: ["لا يصح", "يصح", "يكره"], correct: 0 }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. إدارة الحالة والتخزين المحلي
+        // ==========================================
+        let appState = {
+            studentName: "",
+            studentClass: "",
+            currentUnitFilter: "all",
+            currentLessonId: null,
+            completedLessons: {},
+            quizAnswers: {}
+        };
+
+        const SUCCESS_MSGS = [
+            "ممتاز! إجابة فقهية دقيقة ورائعة! 🌟",
+            "أحسنت يا فقيه المستقبل! بارك الله في علمك! 🎉",
+            "ما شاء الله! إجابة موفقة ومتميزة! 👏"
+        ];
+        const WRONG_MSGS = [
+            "ليست الإجابة الصحيحة، لكن لا تيأس! راجع المسألة في الملخص 💪",
+            "قريبة جداً! التفقه في الدين يحتاج إلى دقة ومراجعة 🌱",
+            "كل خطأ يعلمك حكماً فقهياً جديداً! استمر ✨"
+        ];
+
+        window.onload = function () {
+            lucide.createIcons();
+            const saved = localStorage.getItem("fiqh_shafii_2prep_state");
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.studentName && parsed.studentClass) {
+                        appState.studentName = parsed.studentName;
+                        appState.studentClass = parsed.studentClass;
+                        appState.completedLessons = parsed.completedLessons || {};
+                        document.getElementById("studentName").value = appState.studentName;
+                        document.getElementById("studentClass").value = appState.studentClass;
+                    }
+                } catch (e) {}
+            }
+        };
+
+        function saveState() {
+            localStorage.setItem("fiqh_shafii_2prep_state", JSON.stringify({
+                studentName: appState.studentName,
+                studentClass: appState.studentClass,
+                completedLessons: appState.completedLessons
+            }));
+        }
+
+        // ==========================================
+        // 4. التنقل بين الصفحات
+        // ==========================================
+        function hideAllViews() {
+            document.getElementById("welcomeView").classList.add("hidden");
+            document.getElementById("lessonsView").classList.add("hidden");
+            document.getElementById("lessonDetailView").classList.add("hidden");
+            document.getElementById("resultsView").classList.add("hidden");
+        }
+
+        function handleStartLearning(e) {
+            e.preventDefault();
+            const name = document.getElementById("studentName").value.trim();
+            const cls = document.getElementById("studentClass").value.trim();
+            const errBox = document.getElementById("welcomeError");
+
+            if (!name || !cls) {
+                errBox.textContent = "يرجى إدخال اسم الطالب والفصل للمتابعة.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            errBox.classList.add("hidden");
+
+            appState.studentName = name;
+            appState.studentClass = cls;
+            saveState();
+
+            initAudio();
+            showLessonsView();
+        }
+
+        function showLessonsView() {
+            hideAllViews();
+            document.getElementById("navbar").classList.remove("hidden");
+            document.getElementById("lessonsView").classList.remove("hidden");
+
+            document.getElementById("navStudentInfo").textContent = `${appState.studentName} (${appState.studentClass})`;
+            document.getElementById("greetingTitle").textContent = `مرحباً بك يا ${appState.studentName}! 👋`;
+
+            updateStatsBadges();
+            renderLessonsGrid();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateStatsBadges() {
+            const completedCount = Object.keys(appState.completedLessons).length;
+            document.getElementById("completedCountBadge").textContent = completedCount;
+            document.getElementById("totalLessonsBadge").textContent = LESSONS_DATA.length;
+        }
+
+        function filterUnit(unitKey) {
+            appState.currentUnitFilter = unitKey;
+            document.querySelectorAll(".unit-tab").forEach(btn => {
+                if (btn.dataset.unit === unitKey) {
+                    btn.className = "unit-tab active px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-900 text-white shadow-sm";
+                } else {
+                    btn.className = "unit-tab px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200";
+                }
+            });
+            renderLessonsGrid();
+        }
+
+        function renderLessonsGrid() {
+            const grid = document.getElementById("lessonsGrid");
+            const searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            const filtered = LESSONS_DATA.filter(lesson => {
+                const matchUnit = appState.currentUnitFilter === "all" || lesson.unit === appState.currentUnitFilter;
+                const matchSearch = lesson.title.toLowerCase().includes(searchQuery) || lesson.desc.toLowerCase().includes(searchQuery);
+                return matchUnit && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200">
+                        <p class="text-slate-500 font-bold text-lg">لا توجد أبواب فقهية مطابقة لبحثك حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(lesson => {
+                const unitMeta = UNITS_META[lesson.unit];
+                const completedInfo = appState.completedLessons[lesson.id];
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${unitMeta.badgeBg}">
+                                    ${unitMeta.icon} ${unitMeta.name}
+                                </span>
+                                <span class="text-xs font-bold text-slate-400">${lesson.pages}</span>
+                            </div>
+
+                            <h3 class="text-lg font-black text-slate-900 mb-2 leading-snug">
+                                ${lesson.title}
+                            </h3>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                                ${lesson.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100">
+                            ${completedInfo ? `
+                                <div class="flex items-center justify-between text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl mb-3">
+                                    <span>✅ مكتمل (${completedInfo.percentage}%)</span>
+                                    <span>${completedInfo.score} / ${completedInfo.maxScore} درجة</span>
+                                </div>
+                            ` : `
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-3 px-1">
+                                    <span>📝 عدد الأسئلة: ${lesson.questions.length}</span>
+                                    <span>🏆 الدرجة: ${lesson.questions.length * 2}</span>
+                                </div>
+                            `}
+
+                            <button onclick="openLesson(${lesson.id})"
+                                class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-teal-700 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                <span>ابدأ الدرس</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. عرض صفحة الدرس والاختبار التفاعلي
+        // ==========================================
+        function openLesson(lessonId) {
+            const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            appState.currentLessonId = lessonId;
+            appState.quizAnswers = {};
+
+            hideAllViews();
+            document.getElementById("lessonDetailView").classList.remove("hidden");
+            document.getElementById("quizValidationMsg").classList.add("hidden");
+
+            const unitMeta = UNITS_META[lesson.unit];
+            const unitBadge = document.getElementById("lessonUnitBadge");
+            unitBadge.textContent = `${unitMeta.icon} ${unitMeta.name}`;
+            unitBadge.className = `px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${unitMeta.badgeBg}`;
+
+            document.getElementById("lessonPagesBadge").textContent = lesson.pages;
+            document.getElementById("lessonTitle").textContent = lesson.title;
+            document.getElementById("lessonSubtitle").textContent = lesson.desc;
+
+            const summaryContainer = document.getElementById("lessonSummaryContent");
+            const sectionColors = [
+                "bg-teal-50/70 border-teal-200",
+                "bg-emerald-50/70 border-emerald-200",
+                "bg-amber-50/70 border-amber-200"
+            ];
+
+            summaryContainer.innerHTML = lesson.summary.map((sec, idx) => {
+                const colorClass = sectionColors[idx % sectionColors.length];
+                return `
+                    <div class="p-5 rounded-2xl border ${colorClass}">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 mb-3">${sec.heading}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+                            ${sec.points.map(pt => `<li class="leading-relaxed">${pt}</li>`).join("")}
+                        </ul>
+                    </div>
+                `;
+            }).join("");
+
+            renderQuestions(lesson);
+            updateQuizProgress(lesson);
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderQuestions(lesson) {
+            const list = document.getElementById("questionsList");
+            const letters = ["أ", "ب", "ج", "د"];
+
+            list.innerHTML = lesson.questions.map((item, qIdx) => {
+                return `
+                    <div id="qCard_${qIdx}" class="bg-white rounded-3xl p-6 border-2 border-slate-200 shadow-sm transition-all">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-start gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">
+                                    ${qIdx + 1}
+                                </span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                                    ${item.q}
+                                </h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold shrink-0">
+                                درجتان
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 mt-4" id="qOptions_${qIdx}">
+                            ${item.options.map((opt, optIdx) => `
+                                <button type="button" onclick="selectAnswer(${qIdx}, ${optIdx})" id="optBtn_${qIdx}_${optIdx}"
+                                    class="w-full text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 font-bold text-sm sm:text-base text-slate-800 transition flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">
+                                        ${letters[optIdx] || optIdx + 1}
+                                    </span>
+                                    <span>${opt}</span>
+                                </button>
+                            `).join("")}
+                        </div>
+
+                        <div id="qFeedback_${qIdx}" class="hidden mt-4 p-4 rounded-2xl text-sm font-extrabold flex items-center gap-2.5"></div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function selectAnswer(qIdx, selectedIdx) {
+            if (appState.quizAnswers[qIdx] !== undefined) return;
+
+            const lesson = LESSONS_DATA.find(l => l.id === appState.currentLessonId);
+            const question = lesson.questions[qIdx];
+            const isCorrect = selectedIdx === question.correct;
+
+            appState.quizAnswers[qIdx] = { selectedIndex: selectedIdx, isCorrect };
+
+            const card = document.getElementById(`qCard_${qIdx}`);
+            const feedbackBox = document.getElementById(`qFeedback_${qIdx}`);
+            const totalOpts = question.options.length;
+
+            for (let i = 0; i < totalOpts; i++) {
+                const btn = document.getElementById(`optBtn_${qIdx}_${i}`);
+                btn.disabled = true;
+                btn.classList.remove("hover:border-teal-500", "hover:bg-teal-50/40");
+
+                if (i === question.correct) {
+                    btn.className = "w-full text-right p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold text-sm sm:text-base flex items-center gap-3";
+                } else if (i === selectedIdx && !isCorrect) {
+                    btn.className = "w-full text-right p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-extrabold text-sm sm:text-base flex items-center gap-3";
+                } else {
+                    btn.classList.add("opacity-60");
+                }
+            }
+
+            feedbackBox.classList.remove("hidden");
+
+            if (isCorrect) {
+                card.classList.replace("border-slate-200", "border-emerald-400");
+                const msg = SUCCESS_MSGS[Math.floor(Math.random() * SUCCESS_MSGS.length)];
+                feedbackBox.className = "mt-4 p-4 rounded-2xl text-sm font-extrabold flex items-center gap-2.5 bg-emerald-100 text-emerald-900 bounce-in";
+                feedbackBox.innerHTML = `<span>🎉</span><span>${msg} (+2 درجة)</span>`;
+                playSuccessSound();
+                fireConfetti();
+            } else {
+                card.classList.replace("border-slate-200", "border-rose-300");
+                card.classList.add("shake");
+                const msg = WRONG_MSGS[Math.floor(Math.random() * WRONG_MSGS.length)];
+                feedbackBox.className = "mt-4 p-4 rounded-2xl text-sm font-extrabold flex items-center gap-2.5 bg-amber-100 text-amber-900";
+                feedbackBox.innerHTML = `<span>💡</span><span>${msg}</span>`;
+                playWrongSound();
+            }
+
+            updateQuizProgress(lesson);
+            document.getElementById("quizValidationMsg").classList.add("hidden");
+        }
+
+        function updateQuizProgress(lesson) {
+            const total = lesson.questions.length;
+            const answered = Object.keys(appState.quizAnswers).length;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            document.getElementById("quizProgressText").textContent = `${answered} / ${total}`;
+            document.getElementById("quizProgressBar").style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // 6. حساب الدرجات وعرض صفحة النتائج
+        // ==========================================
+        function finishLessonQuiz() {
+            const lesson = LESSONS_DATA.find(l => l.id === appState.currentLessonId);
+            const totalQuestions = lesson.questions.length;
+            const answeredCount = Object.keys(appState.quizAnswers).length;
+
+            if (answeredCount < totalQuestions) {
+                const msgBox = document.getElementById("quizValidationMsg");
+                msgBox.textContent = `⚠️ يرجى الإجابة عن جميع الأسئلة أولاً! (أجبت عن ${answeredCount} من أصل ${totalQuestions} أسئلة)`;
+                msgBox.classList.remove("hidden");
+                msgBox.scrollIntoView({ behavior: "smooth", block: "center" });
+                playWrongSound();
+                return;
+            }
+
+            let correctCount = 0;
+            Object.values(appState.quizAnswers).forEach(ans => {
+                if (ans.isCorrect) correctCount++;
+            });
+
+            const wrongCount = totalQuestions - correctCount;
+            const earnedScore = correctCount * 2;
+            const maxScore = totalQuestions * 2;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+
+            appState.completedLessons[lesson.id] = {
+                score: earnedScore,
+                maxScore: maxScore,
+                percentage: percentage
+            };
+            saveState();
+
+            hideAllViews();
+            document.getElementById("resultsView").classList.remove("hidden");
+
+            document.getElementById("resStudentName").textContent = appState.studentName;
+            document.getElementById("resStudentClass").textContent = appState.studentClass;
+            document.getElementById("resLessonTitle").textContent = lesson.title;
+
+            document.getElementById("resTotalQ").textContent = totalQuestions;
+            document.getElementById("resCorrectQ").textContent = correctCount;
+            document.getElementById("resWrongQ").textContent = wrongCount;
+            document.getElementById("resPercentage").textContent = `${percentage}%`;
+            document.getElementById("resEarnedScore").textContent = earnedScore;
+            document.getElementById("resMaxScore").textContent = maxScore;
+
+            const headerBg = document.getElementById("resultHeaderBg");
+            const badgeIcon = document.getElementById("resultBadgeIcon");
+            const achievementTitle = document.getElementById("resultAchievementTitle");
+            const motivationMsg = document.getElementById("resultMotivationMsg");
+            const starsContainer = document.getElementById("resultStars");
+
+            if (percentage >= 90) {
+                headerBg.className = "p-8 text-center text-white bg-gradient-to-br from-teal-700 via-emerald-800 to-slate-900 relative";
+                badgeIcon.textContent = "🏆";
+                achievementTitle.textContent = "وسام التفقه والتفوق الأزهري";
+                motivationMsg.textContent = `مبارك يا ${appState.studentName}! أداء فقهي متميز ودرجة مشرفة!`;
+                starsContainer.innerHTML = "⭐⭐⭐⭐⭐";
+                playCelebrationFanfare();
+                fireConfetti();
+                setTimeout(fireConfetti, 400);
+            } else if (percentage >= 70) {
+                headerBg.className = "p-8 text-center text-white bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900 relative";
+                badgeIcon.textContent = "🥇";
+                achievementTitle.textContent = "وسام الاجتهاد والتألق";
+                motivationMsg.textContent = `أحسنت يا ${appState.studentName}! مستوى ممتاز وقريب جداً من القمة!`;
+                starsContainer.innerHTML = "⭐⭐⭐⭐☆";
+                playSuccessSound();
+                fireConfetti();
+            } else if (percentage >= 50) {
+                headerBg.className = "p-8 text-center text-white bg-gradient-to-br from-amber-600 via-orange-700 to-slate-900 relative";
+                badgeIcon.textContent = "🌟";
+                achievementTitle.textContent = "شارة المثابرة والتقدم";
+                motivationMsg.textContent = `عمل جيد يا ${appState.studentName}! راجع ملخص الباب لتحصل على الدرجة النهائية!`;
+                starsContainer.innerHTML = "⭐⭐⭐☆☆";
+                playSuccessSound();
+            } else {
+                headerBg.className = "p-8 text-center text-white bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 relative";
+                badgeIcon.textContent = "🌱";
+                achievementTitle.textContent = "بداية الطريق نحو التفوق";
+                motivationMsg.textContent = `لا تيأس يا ${appState.studentName}! اقرأ الملخص الفقهي بتركيز وأعد المحاولة!`;
+                starsContainer.innerHTML = "⭐⭐☆☆☆";
+            }
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function reviewCurrentLesson() {
+            hideAllViews();
+            document.getElementById("lessonDetailView").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function retryCurrentLesson() {
+            if (appState.currentLessonId) {
+                openLesson(appState.currentLessonId);
+            }
+        }
+    </script>
+</body>
+</html>
